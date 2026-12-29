@@ -43,3 +43,8 @@ test('the timetable shows the first train', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#timetable')).toContainText('T1 to Upper, due 0:23');
 });
+
+test('the distant signal starts at yellow', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#distant')).toHaveAttribute('data-aspect', 'yellow');
+});

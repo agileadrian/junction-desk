@@ -1,4 +1,4 @@
-import { newGame, step, setRoute, cancelRoute, aspect, occupied, type Train } from './engine';
+import { newGame, step, setRoute, cancelRoute, aspect, occupied, distant, TRAIN_LENGTH, type Train } from './engine';
 import layout from './layout.json';
 import timetable from './timetable.json';
 
@@ -21,11 +21,15 @@ el('routes').innerHTML = layout.lines.map(l =>
   `<button id="route-${l.id}">Route to ${l.name}</button>`).join(' ');
 
 function place(t: Train) {
-  const x = 10 + t.pos * 3;
   const end = t.branch ? line(t.branch).y - 100 : 0;
-  const y = 100 + end * Math.min(1, Math.max(0, (t.pos - 100) / 30));
-  return `<circle cx="${x}" cy="${y}" r="8" fill="blue"/>
-    <text x="${x - 20}" y="${y - 14}">T${t.id} to ${line(t.dest).name}</text>`;
+  const point = (p: number) =>
+    [10 + p * 3, 100 + end * Math.min(1, Math.max(0, (p - 100) / 30))];
+  const tail = t.pos - TRAIN_LENGTH;
+  const bend = (p: number) => Math.min(t.pos, Math.max(tail, p));
+  const body = [tail, bend(100), bend(130), t.pos].map(point).join(' ');
+  const [x, y] = point(t.pos);
+  return `<polyline points="${body}" stroke="blue" stroke-width="12" fill="none"/>
+    <text x="${x - 45}" y="${y - 14}">T${t.id} to ${line(t.dest).name}</text>`;
 }
 
 function render() {
@@ -49,6 +53,8 @@ function render() {
     .filter(t => t.id >= state.nextId || state.trains.some(x => x.id === t.id))
     .map(t => `<li>T${t.id} to ${line(t.dest).name}, due ${clock(t.enters + 23)}</li>`)
     .join('') || '<li>Shift complete</li>';
+  el('distant').setAttribute('fill', distant(state));
+  el('distant').setAttribute('data-aspect', distant(state));
 }
 
 const act = (id: string, fn: () => string) =>
