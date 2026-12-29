@@ -38,3 +38,8 @@ test('the layout includes a Middle line', async ({ page }) => {
   await page.getByRole('button', { name: 'Route to Middle' }).click();
   await expect(page.locator('#signal')).toHaveAttribute('data-aspect', 'green');
 });
+
+test('the timetable shows the first train', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#timetable')).toContainText('T1 to Upper, due 0:23');
+});

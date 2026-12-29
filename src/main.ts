@@ -1,7 +1,10 @@
 import { newGame, step, setRoute, cancelRoute, aspect, occupied, type Train } from './engine';
 import layout from './layout.json';
+import timetable from './timetable.json';
 
-const state = newGame(layout.lines.map(l => l.id));
+const state = newGame(layout.lines.map(l => l.id), timetable.trains);
+const clock = (s: number) =>
+  `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 let signalSelected = false;
 const el = (id: string) => document.getElementById(id)!;
 const line = (id: string) => layout.lines.find(l => l.id === id)!;
@@ -38,6 +41,14 @@ function render() {
     el(`track-${section}`).setAttribute('stroke', busy ? 'red' : 'black');
     el(`track-${section}`).setAttribute('data-occupied', String(busy));
   }
+  el('clock').textContent = clock(state.time);
+  el('delay').textContent = String(state.delay);
+  el('last').textContent = state.last;
+  el('timetable').innerHTML = timetable.trains
+    .map((t, i) => ({ ...t, id: i + 1 }))
+    .filter(t => t.id >= state.nextId || state.trains.some(x => x.id === t.id))
+    .map(t => `<li>T${t.id} to ${line(t.dest).name}, due ${clock(t.enters + 23)}</li>`)
+    .join('') || '<li>Shift complete</li>';
 }
 
 const act = (id: string, fn: () => string) =>

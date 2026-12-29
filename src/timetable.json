@@ -1,0 +1,10 @@
+{
+  "trains": [
+    { "enters": 0, "dest": "U" },
+    { "enters": 14, "dest": "L" },
+    { "enters": 28, "dest": "M" },
+    { "enters": 40, "dest": "L" },
+    { "enters": 55, "dest": "U" },
+    { "enters": 67, "dest": "M" }
+  ]
+}

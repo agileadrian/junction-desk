@@ -38,3 +38,19 @@ test('unit: a line that is not in the layout is refused', () => {
   const s = newGame(['U', 'L', 'M']);
   expect(setRoute(s, 'X')).toBe('Refused: no such line');
 });
+
+test('unit: a train routed promptly is on time', () => {
+  const s = newGame(['U', 'L'], [{ enters: 0, dest: 'U' }]);
+  setRoute(s, 'U');
+  run(s, 30);
+  expect(s.score).toBe(1);
+  expect(s.delay).toBe(0);
+});
+
+test('unit: a train held at red is recorded as late', () => {
+  const s = newGame(['U', 'L'], [{ enters: 0, dest: 'U' }]);
+  run(s, 30);
+  setRoute(s, 'U');
+  run(s, 20);
+  expect(s.delay).toBeGreaterThan(15);
+});
