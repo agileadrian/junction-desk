@@ -18,3 +18,17 @@ test('track sections light up when occupied', async ({ page }) => {
   await expect(page.locator('#track-A')).toHaveAttribute('data-occupied', 'true');
   await expect(page.locator('#track-U')).toHaveAttribute('data-occupied', 'false');
 });
+
+test('clicking the signal then a line sets the route', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#signal').click();
+  await page.locator('#exit-U').click();
+  await expect(page.locator('#signal')).toHaveAttribute('data-aspect', 'green');
+});
+
+test('clicking a line alone does nothing', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#exit-U').click();
+  await expect(page.locator('#signal')).toHaveAttribute('data-aspect', 'red');
+  await expect(page.locator('#message')).toHaveText('Click the signal first');
+});
