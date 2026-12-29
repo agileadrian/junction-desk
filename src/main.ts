@@ -1,4 +1,4 @@
-import { newGame, step, setRoute, cancelRoute, aspect, Train } from './engine';
+import { newGame, step, setRoute, cancelRoute, aspect, occupied, Train } from './engine';
 
 const state = newGame();
 const el = (id: string) => document.getElementById(id)!;
@@ -13,6 +13,11 @@ function place(t: Train) {
 }
 
 function render() {
+  for (const section of ['A', 'P', 'U', 'L'] as const) {
+    const busy = occupied(state, section);
+    el(`track-${section}`).setAttribute('stroke', busy ? 'red' : 'black');
+    el(`track-${section}`).setAttribute('data-occupied', String(busy));
+  }
   el('trains').innerHTML = state.trains.map(place).join('');
   el('signal').setAttribute('fill', aspect(state));
   el('signal').setAttribute('data-aspect', aspect(state));

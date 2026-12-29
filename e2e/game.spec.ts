@@ -12,3 +12,9 @@ test('a correctly routed train scores a point', async ({ page }) => {
   await page.getByRole('button', { name: 'Route to Upper' }).click();
   await expect(page.locator('#score')).toHaveText('1', { timeout: 40_000 });
 });
+
+test('track sections light up when occupied', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#track-A')).toHaveAttribute('data-occupied', 'true');
+  await expect(page.locator('#track-U')).toHaveAttribute('data-occupied', 'false');
+});
