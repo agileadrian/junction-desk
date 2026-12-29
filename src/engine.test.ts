@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest';
-import { newGame, step, setRoute, cancelRoute, aspect } from './engine';
+import { newGame, step, setRoute, cancelRoute, aspect, occupied, distant } from './engine';
 
 const run = (s: ReturnType<typeof newGame>, seconds: number) => {
   for (let i = 0; i < seconds * 10; i++) step(s, 0.1);
@@ -24,7 +24,7 @@ test('integration: train waits at red, then completes its journey', () => {
   expect(s.trains[0].pos).toBe(100);
   expect(aspect(s)).toBe('red');
   setRoute(s, 'U');
-  run(s, 15);
+  run(s, 20);
   expect(s.score).toBe(1);
 });
 
@@ -53,4 +53,26 @@ test('unit: a train held at red is recorded as late', () => {
   setRoute(s, 'U');
   run(s, 20);
   expect(s.delay).toBeGreaterThan(15);
+});
+
+test('unit: the distant signal warns of a red', () => {
+  const s = newGame();
+  expect(distant(s)).toBe('yellow');
+  setRoute(s, 'U');
+  expect(distant(s)).toBe('green');
+});
+
+test('unit: a train brakes gradually for a red', () => {
+  const s = newGame();
+  run(s, 10);
+  expect(s.trains[0].speed).toBeGreaterThan(0);
+  expect(s.trains[0].speed).toBeLessThan(10);
+});
+
+test('unit: a long train can occupy two sections', () => {
+  const s = newGame();
+  setRoute(s, 'U');
+  run(s, 11);
+  expect(occupied(s, 'A')).toBe(true);
+  expect(occupied(s, 'P')).toBe(true);
 });
