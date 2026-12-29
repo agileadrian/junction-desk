@@ -1,0 +1,29 @@
+import { newGame, step, setRoute, cancelRoute, aspect, Train } from './engine';
+
+const state = newGame();
+const el = (id: string) => document.getElementById(id)!;
+
+function place(t: Train) {
+  const x = 10 + t.pos * 3;
+  const end = t.branch === 'U' ? -40 : t.branch === 'L' ? 40 : 0;
+  const y = 100 + end * Math.min(1, Math.max(0, (t.pos - 100) / 30));
+  const name = t.dest === 'U' ? 'Upper' : 'Lower';
+  return `<circle cx="${x}" cy="${y}" r="8" fill="blue"/>
+    <text x="${x - 20}" y="${y - 14}">T${t.id} to ${name}</text>`;
+}
+
+function render() {
+  el('trains').innerHTML = state.trains.map(place).join('');
+  el('signal').setAttribute('fill', aspect(state));
+  el('signal').setAttribute('data-aspect', aspect(state));
+  el('score').textContent = String(state.score);
+}
+
+const act = (id: string, fn: () => string) =>
+  el(id).addEventListener('click', () => { el('message').textContent = fn(); render(); });
+
+act('upper', () => setRoute(state, 'U'));
+act('lower', () => setRoute(state, 'L'));
+act('cancel', () => cancelRoute(state));
+setInterval(() => { step(state, 0.1); render(); }, 100);
+render();

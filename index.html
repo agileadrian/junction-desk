@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'" />
+    <meta name="description" content="A railway signalling game" />
+    <title>Junction Desk</title>
+  </head>
+  <body>
+    <h1>Junction Desk</h1>
+    <svg
+      viewBox="0 0 720 200"
+      width="100%"
+      role="img"
+      aria-label="Track diagram"
+    >
+      <path
+        d="M10 100H310L400 60H700M310 100L400 140H700"
+        stroke="black"
+        stroke-width="4"
+        fill="none"
+      />
+      <circle id="signal" cx="310" cy="125" r="10" />
+      <text x="650" y="45">Upper</text>
+      <text x="650" y="170">Lower</text>
+      <g id="trains"></g>
+    </svg>
+    <button id="upper">Route to Upper</button>
+    <button id="lower">Route to Lower</button>
+    <button id="cancel">Cancel route</button>
+    <p id="message" aria-live="polite">Set a route for the first train</p>
+    <p>Score: <span id="score">0</span></p>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
