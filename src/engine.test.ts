@@ -33,3 +33,8 @@ test('performance: one simulated hour runs quickly', () => {
   run(newGame(), 3600);
   expect(performance.now() - start).toBeLessThan(1000);
 });
+
+test('unit: a line that is not in the layout is refused', () => {
+  const s = newGame(['U', 'L', 'M']);
+  expect(setRoute(s, 'X')).toBe('Refused: no such line');
+});

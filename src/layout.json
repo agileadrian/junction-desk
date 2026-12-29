@@ -1,0 +1,7 @@
+{
+  "lines": [
+    { "id": "U", "name": "Upper", "y": 60 },
+    { "id": "L", "name": "Lower", "y": 140 },
+    { "id": "M", "name": "Middle", "y": 100 }
+  ]
+}

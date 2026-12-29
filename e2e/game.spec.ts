@@ -32,3 +32,9 @@ test('clicking a line alone does nothing', async ({ page }) => {
   await expect(page.locator('#signal')).toHaveAttribute('data-aspect', 'red');
   await expect(page.locator('#message')).toHaveText('Click the signal first');
 });
+
+test('the layout includes a Middle line', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Route to Middle' }).click();
+  await expect(page.locator('#signal')).toHaveAttribute('data-aspect', 'green');
+});
