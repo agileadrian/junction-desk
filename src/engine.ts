@@ -1,16 +1,15 @@
-export type Branch = 'U' | 'L';
-export type Train = { id: number; pos: number; dest: Branch; branch: Branch | null };
+export type Train = { id: number; pos: number; dest: string; branch: string | null };
 export type State = {
-  route: Branch | null; routeUsed: boolean; trains: Train[];
+  lines: string[]; route: string | null; routeUsed: boolean; trains: Train[];
   score: number; nextId: number; sinceSpawn: number;
 };
 
-export const newGame = (): State => ({
-  route: null, routeUsed: false, trains: [], score: 0, nextId: 1, sinceSpawn: 8,
+export const newGame = (lines = ['U', 'L']): State => ({
+  lines, route: null, routeUsed: false, trains: [], score: 0, nextId: 1, sinceSpawn: 8,
 });
 
 // Track sections: A = approach, P = points, U/L = upper and lower lines
-export function occupied(s: State, section: 'A' | 'P' | Branch): boolean {
+export function occupied(s: State, section: string): boolean {
   return s.trains.some(t => {
     if (section === 'A') return t.branch === null;
     if (section === 'P') return t.branch !== null && t.pos < 130;
@@ -21,7 +20,8 @@ export function occupied(s: State, section: 'A' | 'P' | Branch): boolean {
 export const aspect = (s: State): 'green' | 'red' =>
   s.route && !occupied(s, 'P') && !occupied(s, s.route) ? 'green' : 'red';
 
-export function setRoute(s: State, b: Branch): string {
+export function setRoute(s: State, b: string): string {
+  if (!s.lines.includes(b)) return 'Refused: no such line';
   if (s.route) return 'Refused: a route is already set';
   if (occupied(s, 'P')) return 'Refused: points are occupied';
   if (occupied(s, b)) return 'Refused: line is occupied';
@@ -62,7 +62,7 @@ export function step(s: State, dt: number): void {
   s.sinceSpawn += dt;
   if (s.sinceSpawn >= 8 && !occupied(s, 'A')) {
     const id = s.nextId++;
-    s.trains.push({ id, pos: 0, dest: id % 2 ? 'U' : 'L', branch: null });
+    s.trains.push({ id, pos: 0, dest: s.lines[(id - 1) % s.lines.length], branch: null });
     s.sinceSpawn = 0;
   }
 }

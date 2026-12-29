@@ -22,52 +22,12 @@
         stroke-width="5"
         fill="none"
       />
-      <path
-        id="track-P"
-        d="M310 100L397 61M310 100L397 139"
-        stroke="black"
-        stroke-width="5"
-        fill="none"
-      />
-      <path
-        id="track-U"
-        d="M403 60H700"
-        stroke="black"
-        stroke-width="5"
-        fill="none"
-      />
-      <path
-        id="track-L"
-        d="M403 140H700"
-        stroke="black"
-        stroke-width="5"
-        fill="none"
-      />
+      <path id="track-P" stroke="black" stroke-width="5" fill="none" />
+      <g id="lines"></g>
       <circle id="signal" cx="310" cy="125" r="10" cursor="pointer" />
-      <rect
-        id="exit-U"
-        x="403"
-        y="45"
-        width="297"
-        height="30"
-        fill="transparent"
-        cursor="pointer"
-      />
-      <rect
-        id="exit-L"
-        x="403"
-        y="125"
-        width="297"
-        height="30"
-        fill="transparent"
-        cursor="pointer"
-      />
-      <text x="650" y="45">Upper</text>
-      <text x="650" y="170">Lower</text>
       <g id="trains" pointer-events="none"></g>
     </svg>
-    <button id="upper">Route to Upper</button>
-    <button id="lower">Route to Lower</button>
+    <span id="routes"></span>
     <button id="cancel">Cancel route</button>
     <p id="message" aria-live="polite">Set a route for the first train</p>
     <p>Score: <span id="score">0</span></p>
